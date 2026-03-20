@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://s3gwp848i4fn"]
+
+[ext_resource type="PackedScene" uid="uid://c1ljjjttrtddw" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://tuhuwljf1o25" path="res://bridge_texture.png" id="1_tlwt5"]
+[ext_resource type="Shader" uid="uid://di6kpsbw5755c" path="res://playstation_one.gdshader" id="2_aqk2v"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
+albedo_texture = ExtResource("1_tlwt5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tlwt5"]
+render_priority = 0
+shader = ExtResource("2_aqk2v")
+shader_parameter/billboard = false
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/vertex_snapping = true
+shader_parameter/affine_texture_mapping = true
+shader_parameter/add_fog = false
+shader_parameter/fog_color = Color(0.42, 0.42, 0.45, 1)
+shader_parameter/fog_start_end = Vector2(10, 100)
+shader_parameter/add_dynamic_vertex_lighting = false
+shader_parameter/light_direction = Vector3(0, 1, 0)
+shader_parameter/light_intensity = 1.0
+shader_parameter/ambient_light = Color(0, 0, 0, 1)
+shader_parameter/add_dither = true
+shader_parameter/dither_spread = 1.0
+shader_parameter/dither_gamma = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkg7o"]
+albedo_texture = ExtResource("1_tlwt5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ioo17"]
+albedo_texture = ExtResource("1_tlwt5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wse8f"]
+albedo_texture = ExtResource("1_tlwt5")
+
+[node name="World" type="Node3D" unique_id=2094258398]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=457530993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+material_override = SubResource("StandardMaterial3D_036b0")
+calculate_tangents = false
+use_collision = true
+size = Vector3(20, 0.5, 20)
+material = SubResource("ShaderMaterial_tlwt5")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=420375841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -10)
+material_override = SubResource("StandardMaterial3D_pkg7o")
+use_collision = true
+size = Vector3(20, 4, 0.5)
+material = SubResource("ShaderMaterial_tlwt5")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=256212285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 10)
+use_collision = true
+size = Vector3(20, 4, 0.5)
+material = SubResource("ShaderMaterial_tlwt5")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=88838493]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10, 1.75, 0)
+material_override = SubResource("StandardMaterial3D_ioo17")
+use_collision = true
+size = Vector3(20, 4, 0.5)
+material = SubResource("ShaderMaterial_tlwt5")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1956347539]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 1.75, 0)
+material_override = SubResource("StandardMaterial3D_wse8f")
+use_collision = true
+size = Vector3(20, 4, 0.5)
+material = SubResource("ShaderMaterial_tlwt5")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=864747951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+omni_range = 20.0
+
+[node name="player" parent="." unique_id=744204970 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
